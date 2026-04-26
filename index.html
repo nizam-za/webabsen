@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Absensi Mahasiswa | Neo-Glass Design | Sistem Terintegrasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<div class="container">
+    <div class="header">
+        <!-- LOGO ATAS: ukuran konsisten, object-fit: contain, tidak terpotong -->
+        <div class="top-logos-wrapper">
+            <!-- Universitas -->
+            <div class="logo-card">
+                <div class="logo-image-container">
+                    <img id="univLogo" class="logo-img" src="logounighaa.png" alt="Logo Universitas" 
+                         onerror="this.onerror=null; this.style.display='none'; document.getElementById('univPlaceholder').style.display='flex';">
+                    <div id="univPlaceholder" class="logo-placeholder" style="display: none;"><i class="fas fa-university"></i></div>
+                </div>
+                <span class="logo-label">UNIVERSITAS</span>
+            </div>
+            <!-- Fakultas Teknik -->
+            <div class="logo-card">
+                <div class="logo-image-container">
+                    <img id="fakultasLogo" class="logo-img" src="logoteknikk.png" alt="Logo Fakultas"
+                         onerror="this.onerror=null; this.style.display='none'; document.getElementById('fakultasPlaceholder').style.display='flex';">
+                    <div id="fakultasPlaceholder" class="logo-placeholder" style="display: none;"><i class="fas fa-laptop-code"></i></div>
+                </div>
+                <span class="logo-label">FAKULTAS TEKNIK</span>
+            </div>
+            <!-- Kelas -->
+            <div class="logo-card">
+                <div class="logo-image-container">
+                    <img id="kelasLogo" class="logo-img" src="logokelass.png" alt="Logo Kelas"
+                         onerror="this.onerror=null; this.style.display='none'; document.getElementById('kelasPlaceholder').style.display='flex';">
+                    <div id="kelasPlaceholder" class="logo-placeholder" style="display: none;"><i class="fas fa-chalkboard-user"></i></div>
+                </div>
+                <span class="logo-label">CLASS 4.3</span>
+            </div>
+        </div>
+
+        <div class="main-title-section">
+            <h1><i class="fas fa-fingerprint"></i> ABSENSI MAHASISWA UNIVERSITAS JABAL GHAFUR-GAPUY</h1>
+            <h1 style="font-size: 1.2rem; margin-top: -5px;">FAKULTAS TEKNIK S1</h1>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-glass"><div class="stat-header"><h3>Total Mahasiswa</h3><i class="fas fa-users stat-icon"></i></div><div class="stat-number" id="totalCount">0</div></div>
+        <div class="stat-glass"><div class="stat-header"><h3>Kehadiran Hari Ini</h3><i class="fas fa-calendar-check stat-icon"></i></div><div class="stat-number" id="presentCount">0</div></div>
+        <div class="stat-glass"><div class="stat-header"><h3>Rata-rata Kehadiran</h3><i class="fas fa-chart-line stat-icon"></i></div><div class="stat-number" id="avgPercent">0%</div></div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="form-glass">
+            <div class="form-title" style="font-size:1.3rem; margin-bottom:20px;"><i class="fas fa-user-graduate"></i> <span> Daftar Mahasiswa </span></div>
+            <form id="studentForm">
+                <div class="input-group-modern"><label><i class="fas fa-user"></i> Nama Lengkap</label><input type="text" id="studentName" placeholder="Contoh: Ahmad Fathir" required></div>
+                <div class="input-group-modern"><label><i class="fas fa-id-card"></i> NIM</label><input type="text" id="studentNim" placeholder="Contoh: 20230001" required></div>
+                <div class="input-group-modern"><label><i class="fas fa-graduation-cap"></i> Program Studi</label>
+                    <select id="studentMajor">
+                        <option value="Teknik Informatika">Teknik Informatika</option>
+                        <option value="Sistem Informasi">Sistem Informasi</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Cyber Security">Cyber Security</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-modern"><i class="fas fa-save"></i> Simpan Mahasiswa</button>
+            </form>
+        </div>
+
+        <div class="list-glass">
+            <div class="list-toolbar">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="Hadir">Hadir</button>
+                    <button class="filter-btn" data-filter="Izin">Izin</button>
+                    <button class="filter-btn" data-filter="Sakit">Sakit</button>
+                    <button class="filter-btn" data-filter="Alpha">Alpha</button>
+                </div>
+                <input type="text" class="search-modern" id="searchInput" placeholder="Cari nama / NIM...">
+            </div>
+            <div class="student-list-modern" id="studentList"><div class="empty-modern"><i class="fas fa-database"></i><p>Belum ada data mahasiswa</p></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Hapus -->
+<div id="deleteModal" class="modal"><div class="modal-content"><i class="fas fa-trash-alt" style="font-size: 3rem; color:#ef4444;"></i><h3 style="margin:15px 0;">Hapus Mahasiswa?</h3><p id="deleteMessage" style="margin-bottom:20px;"></p><div class="modal-buttons" style="display:flex; gap:15px; justify-content:center;"><button class="modal-btn" style="background:#ef4444; padding:10px 20px; border:none; border-radius:40px; color:white;" id="confirmDelete">Hapus</button><button class="modal-btn" style="background:rgba(255,255,255,0.2); padding:10px 20px; border-radius:40px; color:white;" id="cancelDelete">Batal</button></div></div></div>
+
+<!-- Modal Edit Data -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h3><i class="fas fa-pen-alt"></i> Edit Data Mahasiswa</h3>
+        <div style="margin-top: 20px;">
+            <div class="input-group-modern"><label>Nama Lengkap</label><input type="text" id="editName" placeholder="Nama"></div>
+            <div class="input-group-modern"><label>NIM</label><input type="text" id="editNim" placeholder="NIM"></div>
+            <div class="input-group-modern"><label>Program Studi</label>
+                <select id="editMajor">
+                    <option value="Teknik Informatika">Teknik Informatika</option>
+                    <option value="Sistem Informasi">Sistem Informasi</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Cyber Security">Cyber Security</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-buttons" style="display:flex; gap:12px; margin-top:25px; justify-content:center;">
+            <button class="modal-btn" style="background:#8b5cf6; padding:10px 24px; border:none; border-radius:40px; color:white;" id="saveEditBtn"><i class="fas fa-check"></i> Simpan</button>
+            <button class="modal-btn" style="background:rgba(255,255,255,0.2); padding:10px 24px; border-radius:40px; color:white;" id="cancelEditBtn">Batal</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
